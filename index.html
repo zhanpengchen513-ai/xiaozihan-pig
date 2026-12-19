@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#ffe6ef">
+<meta property="og:title" content="夏子涵是一只小猪">
+<meta property="og:description" content="真的，有图为证。">
+<title>夏子涵是一只小猪</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+    color:#4a2b38;
+    background:linear-gradient(180deg,#fff7fb 0%,#ffe8f1 32%,#ffeef5 62%,#fff5f9 100%);
+    background-attachment:fixed;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.7;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:
+      radial-gradient(320px 320px at 12% 8%,rgba(255,182,210,.35),transparent 70%),
+      radial-gradient(300px 300px at 92% 24%,rgba(255,209,224,.45),transparent 72%),
+      radial-gradient(360px 360px at 50% 96%,rgba(255,196,220,.30),transparent 72%);
+  }
+  .wrap{position:relative;z-index:1}
+
+  /* ===== 首屏 ===== */
+  .hero{
+    min-height:100vh;min-height:100dvh;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;
+    padding:calc(env(safe-area-inset-top) + 26px) 22px calc(env(safe-area-inset-bottom) + 26px);
+  }
+  .kicker{
+    display:inline-flex;align-items:center;gap:10px;
+    font-size:12px;letter-spacing:.42em;color:#d4728f;font-weight:600;
+    margin-bottom:18px;
+    animation:up .9s cubic-bezier(.2,.8,.25,1) both;
+  }
+  .kicker i{display:block;width:22px;height:1px;background:#f0a9c0}
+  h1{
+    font-size:clamp(33px,10.4vw,48px);
+    font-weight:900;line-height:1.3;letter-spacing:.02em;
+    animation:up .9s cubic-bezier(.2,.8,.25,1) .08s both;
+  }
+  h1 em{
+    font-style:normal;display:inline-block;position:relative;color:#ff5f8a;
+  }
+  h1 em::after{
+    content:"";position:absolute;left:-2%;right:-2%;bottom:2px;height:12px;border-radius:6px;
+    background:linear-gradient(90deg,rgba(255,168,196,.0),rgba(255,168,196,.75),rgba(255,168,196,.0));
+    z-index:-1;
+  }
+  .sub{
+    margin-top:12px;font-size:13.5px;color:#a97e8e;letter-spacing:.08em;
+    animation:up .9s cubic-bezier(.2,.8,.25,1) .16s both;
+  }
+
+  .pig{
+    margin-top:clamp(14px,3vh,26px);
+    width:min(70vw,292px);
+    cursor:pointer;
+    animation:float 4.4s ease-in-out infinite, up 1s cubic-bezier(.2,.8,.25,1) .22s both;
+    will-change:transform;
+  }
+  .pig-inner{display:block;transform-origin:50% 92%}
+  .pig-inner.squish{animation:squish .52s cubic-bezier(.3,1.4,.4,1)}
+  .pig svg{display:block;width:100%;height:auto;filter:drop-shadow(0 14px 26px rgba(255,110,150,.28))}
+  .eyes{transform-box:view-box;transform-origin:100px 96px;animation:blink 5.6s infinite}
+
+  .bubble{
+    margin-top:14px;min-height:44px;
+    background:#fff;border-radius:18px;padding:10px 20px;
+    font-size:14.5px;font-weight:700;color:#e0557e;
+    box-shadow:0 10px 26px rgba(255,110,150,.20);
+    position:relative;
+    animation:up .9s cubic-bezier(.2,.8,.25,1) .3s both;
+  }
+  .bubble::before{
+    content:"";position:absolute;top:-6px;left:50%;width:14px;height:14px;background:#fff;
+    transform:translateX(-50%) rotate(45deg);border-radius:3px;
+  }
+  .bubble.pop{animation:bubblePop .45s cubic-bezier(.3,1.5,.4,1)}
+  .hint{
+    margin-top:22px;font-size:12px;color:#c391a4;letter-spacing:.2em;
+    animation:up .9s cubic-bezier(.2,.8,.25,1) .38s both;
+  }
+  .scroll-dot{
+    margin-top:9px;width:16px;height:26px;border:1.5px solid #f2b6c9;border-radius:10px;position:relative;
+    animation:up .9s cubic-bezier(.2,.8,.25,1) .44s both;
+  }
+  .scroll-dot::after{
+    content:"";position:absolute;left:50%;top:5px;width:3px;height:5px;border-radius:2px;background:#f2a7be;
+    transform:translateX(-50%);animation:dotMove 1.7s ease-in-out infinite;
+  }
+
+  /* ===== 证据区 ===== */
+  .evidence{padding:10px 20px 0;max-width:560px;margin:0 auto}
+  .sec-label{
+    text-align:center;font-size:12px;letter-spacing:.4em;color:#d4728f;font-weight:700;
+    margin-bottom:20px;
+  }
+  .sec-label span{display:inline-block;padding:0 12px;position:relative}
+  .sec-label span::before,.sec-label span::after{
+    content:"";position:absolute;top:50%;width:34px;height:1px;background:#f3b9cc;
+  }
+  .sec-label span::before{right:100%}
+  .sec-label span::after{left:100%}
+
+  .card{
+    background:rgba(255,255,255,.92);
+    border:1px solid rgba(255,183,209,.55);
+    border-radius:22px;
+    padding:18px 18px 17px;
+    margin-bottom:14px;
+    display:flex;gap:14px;align-items:flex-start;
+    box-shadow:0 12px 28px rgba(228,120,155,.10);
+    opacity:0;transform:translateY(26px);
+    transition:opacity .7s cubic-bezier(.2,.8,.25,1),transform .7s cubic-bezier(.2,.8,.25,1);
+  }
+  .card.in{opacity:1;transform:none}
+  .num{
+    flex:0 0 auto;width:34px;height:34px;border-radius:12px;
+    display:grid;place-items:center;
+    font-size:13px;font-weight:900;color:#fff;letter-spacing:.02em;
+    background:linear-gradient(140deg,#ff9dbd,#ff6f95);
+    box-shadow:0 6px 14px rgba(255,111,149,.32);
+    margin-top:2px;
+  }
+  .card h3{font-size:16.5px;font-weight:800;letter-spacing:.02em;margin-bottom:3px}
+  .card p{font-size:14.5px;color:#7d5566;line-height:1.75}
+  .card p b{color:#e0557e;font-weight:800}
+
+  /* ===== 结尾 ===== */
+  .finale{
+    max-width:560px;margin:0 auto;
+    padding:34px 24px calc(env(safe-area-inset-bottom) + 44px);
+    text-align:center;
+  }
+  .finale .lead{font-size:15px;color:#8c5f71;letter-spacing:.06em;margin-bottom:16px}
+  .finale .best{
+    font-size:clamp(21px,6.2vw,26px);font-weight:900;line-height:1.62;color:#e04b78;
+    letter-spacing:.01em;
+    transition:opacity .24s ease,transform .24s ease;
+  }
+  .best.swap{opacity:0;transform:translateY(8px)}
+  .again{
+    margin-top:28px;
+    border:0;cursor:pointer;font-family:inherit;
+    padding:14px 34px;border-radius:999px;
+    font-size:15.5px;font-weight:800;color:#fff;letter-spacing:.06em;
+    background:linear-gradient(135deg,#ff9dbd,#ff5f8a);
+    box-shadow:0 14px 30px rgba(255,95,138,.34);
+    transition:transform .18s ease,box-shadow .18s ease;
+  }
+  .again:active{transform:scale(.95);box-shadow:0 8px 18px rgba(255,95,138,.30)}
+  .sign{
+    margin-top:30px;font-size:11.5px;letter-spacing:.34em;color:#c99cae;
+  }
+  .sign em{font-style:normal;color:#ff8fae}
+
+  /* ===== 爱心粒子 ===== */
+  .heart{
+    position:fixed;z-index:60;pointer-events:none;
+    font-size:18px;line-height:1;color:#ff6f95;
+    will-change:transform,opacity;
+    animation:rise 1.5s cubic-bezier(.2,.7,.3,1) forwards;
+  }
+
+  @keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-11px)}}
+  @keyframes squish{
+    0%{transform:scale(1,1)}
+    28%{transform:scale(1.09,.89)}
+    56%{transform:scale(.95,1.06)}
+    80%{transform:scale(1.02,.98)}
+    100%{transform:scale(1,1)}
+  }
+  @keyframes blink{
+    0%,90%,100%{transform:scaleY(1)}
+    94%{transform:scaleY(.08)}
+  }
+  @keyframes bubblePop{
+    0%{transform:scale(.9);opacity:.4}
+    60%{transform:scale(1.06)}
+    100%{transform:scale(1);opacity:1}
+  }
+  @keyframes dotMove{0%,100%{transform:translate(-50%,0);opacity:1}50%{transform:translate(-50%,7px);opacity:.3}}
+  @keyframes rise{
+    0%{opacity:0;transform:translate(-50%,0) scale(.35) rotate(0deg)}
+    18%{opacity:1}
+    100%{opacity:0;transform:translate(calc(-50% + var(--dx)),-150px) scale(1.15) rotate(var(--rot))}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ===== 视图：首屏 ===== -->
+  <section class="hero">
+    <div class="kicker"><i></i>重 大 发 现<i></i></div>
+    <h1>夏子涵<br><em>是一只小猪</em></h1>
+    <p class="sub">真的，有图为证</p>
+
+    <div class="pig" id="pig" role="button" tabindex="0" aria-label="点一下小猪">
+      <div class="pig-inner" id="pigInner">
+        <svg viewBox="0 0 200 190" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- 地面阴影 -->
+          <ellipse cx="100" cy="177" rx="50" ry="8.5" fill="#ff9dbd" opacity=".30"/>
+          <!-- 耳朵 -->
+          <g>
+            <ellipse cx="59" cy="37" rx="19" ry="25" fill="#ff9dbd" transform="rotate(-24 59 37)"/>
+            <ellipse cx="59" cy="38" rx="8.5" ry="14" fill="#ff7898" transform="rotate(-24 59 38)"/>
+            <ellipse cx="141" cy="37" rx="19" ry="25" fill="#ff9dbd" transform="rotate(24 141 37)"/>
+            <ellipse cx="141" cy="38" rx="8.5" ry="14" fill="#ff7898" transform="rotate(24 141 38)"/>
+          </g>
+          <!-- 头 -->
+          <ellipse cx="100" cy="106" rx="72" ry="63" fill="#ffb8ca"/>
+          <!-- 腮红 -->
+          <ellipse cx="55" cy="122" rx="13.5" ry="8" fill="#ff7898" opacity=".42"/>
+          <ellipse cx="145" cy="122" rx="13.5" ry="8" fill="#ff7898" opacity=".42"/>
+          <!-- 眼睛 -->
+          <g class="eyes">
+            <circle cx="76" cy="96" r="7.6" fill="#432b33"/>
+            <circle cx="124" cy="96" r="7.6" fill="#432b33"/>
+            <circle cx="78.4" cy="93" r="2.7" fill="#fff" opacity=".95"/>
+            <circle cx="126.4" cy="93" r="2.7" fill="#fff" opacity=".95"/>
+          </g>
+          <!-- 鼻子 -->
+          <ellipse cx="100" cy="120" rx="26" ry="19.5" fill="#ff8fae"/>
+          <ellipse cx="94" cy="112.5" rx="8" ry="3.6" fill="#fff" opacity=".38" transform="rotate(-10 94 112.5)"/>
+          <ellipse cx="91.5" cy="121" rx="3.8" ry="5.4" fill="#d94e77"/>
+          <ellipse cx="108.5" cy="121" rx="3.8" ry="5.4" fill="#d94e77"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="bubble" id="bubble">点我一下</div>
+    <div class="hint">往 下 看 证 据</div>
+    <div class="scroll-dot"></div>
+  </section>
+
+  <!-- ===== 视图：证据 ===== -->
+  <section class="evidence">
+    <p class="sec-label"><span>证 据 如 下</span></p>
+
+    <article class="card">
+      <span class="num">01</span>
+      <div>
+        <h3>睡觉那会儿</h3>
+        <p>沾到枕头就自动静音，喊三声都不带动一下的，<b>像一只充满电再也没打算醒来小猪</b>。</p>
+      </div>
+    </article>
+
+    <article class="card">
+      <span class="num">02</span>
+      <div>
+        <h3>吃饭那会儿</h3>
+        <p>眼睛会亮，动作会快，专注到让整桌人都想往她碗里多夹两筷子。</p>
+      </div>
+    </article>
+
+    <article class="card">
+      <span class="num">03</span>
+      <div>
+        <h3>被夸那会儿</h3>
+        <p>嘴上说着“哪有哪有”，<b>尾巴（如果有的话）已经翘到天上去了</b>。</p>
+      </div>
+    </article>
+
+    <article class="card">
+      <span class="num">04</span>
+      <div>
+        <h3>生气那会儿</h3>
+        <p>鼓着脸凶三秒，第四秒自己先绷不住笑场，凶人是真的一点也不专业。</p>
+      </div>
+    </article>
+
+    <article class="card">
+      <span class="num">05</span>
+      <div>
+        <h3>冷的时候</h3>
+        <p>一秒钟贴过来，软乎乎的，<b>比热水袋好用，还自带说话功能</b>。</p>
+      </div>
+    </article>
+
+    <article class="card">
+      <span class="num">06</span>
+      <div>
+        <h3>委屈的时候</h3>
+        <p>眼睛一湿，全世界都想替她出头。这招太好使了，建议少用。</p>
+      </div>
+    </article>
+  </section>
+
+  <!-- ===== 视图：结尾 ===== -->
+  <section class="finale">
+    <p class="lead">所以啊，夏子涵确实是一只小猪。</p>
+    <p class="best" id="best">只不过是最让人想养在身边、<br>每天喂糖、抱一辈子的那种。</p>
+    <button class="again" id="again" type="button">那……再夸一遍</button>
+    <p class="sign">献 给 可 爱 本 人 <em>♥</em></p>
+  </section>
+
+</div>
+
+<script>
+(function () {
+  var pig = document.getElementById('pig');
+  var pigInner = document.getElementById('pigInner');
+  var bubble = document.getElementById('bubble');
+  var best = document.getElementById('best');
+  var again = document.getElementById('again');
+
+  var lines = [
+    '嗯？你叫我？',
+    '本猪今天也很可爱。',
+    '哼，我明明是可爱猪。',
+    '再点一下试试？',
+    '你不许走。',
+    '别拍了，会害羞的。'
+  ];
+  var idx = 0;
+
+  function hearts(x, y, count) {
+    for (var i = 0; i < count; i++) {
+      (function (i) {
+        setTimeout(function () {
+          var el = document.createElement('span');
+          el.className = 'heart';
+          el.textContent = Math.random() > 0.45 ? '♥' : '♡';
+          el.style.left = (x + (Math.random() - 0.5) * 46) + 'px';
+          el.style.top = y + 'px';
+          el.style.fontSize = (13 + Math.random() * 15).toFixed(1) + 'px';
+          el.style.setProperty('--dx', ((Math.random() - 0.5) * 90).toFixed(0) + 'px');
+          el.style.setProperty('--rot', ((Math.random() - 0.5) * 60).toFixed(0) + 'deg');
+          el.style.opacity = 0.9;
+          document.body.appendChild(el);
+          setTimeout(function () { el.remove(); }, 1600);
+        }, i * 55);
+      })(i);
+    }
+  }
+
+  function pop() {
+    pigInner.classList.remove('squish');
+    void pigInner.offsetWidth;
+    pigInner.classList.add('squish');
+
+    bubble.classList.remove('pop');
+    void bubble.offsetWidth;
+    bubble.classList.add('pop');
+    bubble.textContent = lines[idx++ % lines.length];
+
+    var r = pig.getBoundingClientRect();
+    hearts(r.left + r.width / 2, r.top + r.height * 0.45, 5);
+
+    if (navigator.vibrate) { navigator.vibrate(12); }
+  }
+
+  pig.addEventListener('click', pop);
+  pig.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pop(); }
+  });
+
+  // 卡片入场
+  var cards = document.querySelectorAll('.card');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          var i = Array.prototype.indexOf.call(cards, en.target);
+          en.target.style.transitionDelay = (i % 3) * 90 + 'ms';
+          en.target.classList.add('in');
+          io.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.16 });
+    Array.prototype.forEach.call(cards, function (c) { io.observe(c); });
+  } else {
+    Array.prototype.forEach.call(cards, function (c) { c.classList.add('in'); });
+  }
+
+  // 再夸一遍
+  var endings = [
+    '这类小猪不常见，<br>会撒娇，会拌嘴，还会把人哄好。',
+    '建议立刻收藏。冷的时候抱一下，<br>比热水袋管用。',
+    '全国仅此一只，<br>已被预定，勿念。',
+    '最让人想养在身边、<br>每天喂糖、抱一辈子的那种。'
+  ];
+  var ei = 0;
+
+  again.addEventListener('click', function () {
+    best.classList.add('swap');
+    setTimeout(function () {
+      best.innerHTML = endings[ei++ % endings.length];
+      best.classList.remove('swap');
+    }, 260);
+
+    var w = window.innerWidth;
+    var h = window.innerHeight;
+    for (var i = 0; i < 16; i++) {
+      (function (i) {
+        setTimeout(function () {
+          hearts(w * (0.1 + Math.random() * 0.8), h * (0.72 + Math.random() * 0.2), 1);
+        }, i * 45);
+      })(i);
+    }
+
+    if (navigator.vibrate) { navigator.vibrate([10, 40, 10]); }
+  });
+})();
+</script>
+</body>
+</html>
