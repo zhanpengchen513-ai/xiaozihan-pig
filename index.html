@@ -133,7 +133,7 @@
   }
   .card h3{font-size:16.5px;font-weight:800;letter-spacing:.02em;margin-bottom:3px}
   .card p{font-size:14.5px;color:#7d5566;line-height:1.75}
-  .card p b{color:#e0557e;font-weight:800}
+  .card p b,.card p strong{color:#e0557e;font-weight:800}
 
   /* ===== 结尾 ===== */
   .finale{
@@ -207,7 +207,7 @@
   <section class="hero">
     <div class="kicker"><i></i>重 大 发 现<i></i></div>
     <h1>夏子涵<br><em>是一只小猪</em></h1>
-    <p class="sub">真的，有图为证</p>
+    <p class="sub">先别急着否认，往下看</p>
 
     <div class="pig" id="pig" role="button" tabindex="0" aria-label="点一下小猪">
       <div class="pig-inner" id="pigInner">
@@ -242,20 +242,20 @@
       </div>
     </div>
 
-    <div class="bubble" id="bubble">点我一下</div>
-    <div class="hint">往 下 看 证 据</div>
+    <div class="bubble" id="bubble">点我一下嘛</div>
+    <div class="hint">往 下 拉，证 据 在 下 面</div>
     <div class="scroll-dot"></div>
   </section>
 
   <!-- ===== 视图：证据 ===== -->
   <section class="evidence">
-    <p class="sec-label"><span>证 据 如 下</span></p>
+    <p class="sec-label"><span>证 据 在 这</span></p>
 
     <article class="card">
       <span class="num">01</span>
       <div>
         <h3>睡觉那会儿</h3>
-        <p>沾到枕头就自动静音，喊三声都不带动一下的，<b>像一只充满电再也没打算醒来小猪</b>。</p>
+        <p>闹钟设了四遍，第四遍按掉，然后就<strong>没有然后了</strong>。喊她，她在被子里嗯一声“起了起了”，那声音一听就还在梦里。</p>
       </div>
     </article>
 
@@ -263,7 +263,7 @@
       <span class="num">02</span>
       <div>
         <h3>吃饭那会儿</h3>
-        <p>眼睛会亮，动作会快，专注到让整桌人都想往她碗里多夹两筷子。</p>
+        <p>点菜的时候特别谦虚，“随便，都行”。菜一上桌，<strong>第一个动筷子的还是她</strong>。最后还要问一句“你不吃了吧”。</p>
       </div>
     </article>
 
@@ -271,7 +271,7 @@
       <span class="num">03</span>
       <div>
         <h3>被夸那会儿</h3>
-        <p>嘴上说着“哪有哪有”，<b>尾巴（如果有的话）已经翘到天上去了</b>。</p>
+        <p>嘴上永远是“哪有”。但耳朵先红，接着憋不住笑，最后<strong>自己开始补细节</strong>：“其实我今天确实挺好看的。”</p>
       </div>
     </article>
 
@@ -279,7 +279,7 @@
       <span class="num">04</span>
       <div>
         <h3>生气那会儿</h3>
-        <p>鼓着脸凶三秒，第四秒自己先绷不住笑场，凶人是真的一点也不专业。</p>
+        <p>凶得挺认真，就是撑不过三分钟。第三分零一秒，<strong>她自己先开口</strong>：“你要不要喝水。”</p>
       </div>
     </article>
 
@@ -287,7 +287,7 @@
       <span class="num">05</span>
       <div>
         <h3>冷的时候</h3>
-        <p>一秒钟贴过来，软乎乎的，<b>比热水袋好用，还自带说话功能</b>。</p>
+        <p>不打招呼，直接贴过来，手往你兜里一塞。嘴上说的是“我手冷”，<strong>其实就是想靠着</strong>。</p>
       </div>
     </article>
 
@@ -295,16 +295,16 @@
       <span class="num">06</span>
       <div>
         <h3>委屈的时候</h3>
-        <p>眼睛一湿，全世界都想替她出头。这招太好使了，建议少用。</p>
+        <p>不哭出声，就眼睛湿着看你一眼。那一眼谁扛得住。<strong>我不是在夸她，我是在认输。</strong></p>
       </div>
     </article>
   </section>
 
   <!-- ===== 视图：结尾 ===== -->
   <section class="finale">
-    <p class="lead">所以啊，夏子涵确实是一只小猪。</p>
-    <p class="best" id="best">只不过是最让人想养在身边、<br>每天喂糖、抱一辈子的那种。</p>
-    <button class="again" id="again" type="button">那……再夸一遍</button>
+    <p class="lead">证据都摆完了。行吧，她确实是一只小猪。</p>
+    <p class="best" id="best">只不过是那种让人想养在身边、<br>每天喂糖、抱着不撒手的小猪。</p>
+    <button class="again" id="again" type="button">还有吗</button>
     <p class="sign">献 给 可 爱 本 人 <em>♥</em></p>
   </section>
 
@@ -319,12 +319,12 @@
   var again = document.getElementById('again');
 
   var lines = [
-    '嗯？你叫我？',
-    '本猪今天也很可爱。',
-    '哼，我明明是可爱猪。',
-    '再点一下试试？',
-    '你不许走。',
-    '别拍了，会害羞的。'
+    '干嘛呀。',
+    '我本来想反驳的。',
+    '嗯，你说得对。',
+    '再点我就生气了（不会）。',
+    '我饿了。',
+    '你别走。'
   ];
   var idx = 0;
 
@@ -389,10 +389,10 @@
 
   // 再夸一遍
   var endings = [
-    '这类小猪不常见，<br>会撒娇，会拌嘴，还会把人哄好。',
-    '建议立刻收藏。冷的时候抱一下，<br>比热水袋管用。',
-    '全国仅此一只，<br>已被预定，勿念。',
-    '最让人想养在身边、<br>每天喂糖、抱一辈子的那种。'
+    '这猪会撒娇，会拌嘴，<br>吵完还自己找台阶下。',
+    '建议留着。冬天抱着，<br>比热水袋好使。',
+    '全国就这一只，<br>别处没有，也不外售。',
+    '就是那种让人想养在身边、<br>每天喂糖、抱着不撒手的小猪。'
   ];
   var ei = 0;
 
